@@ -1,8 +1,11 @@
 :root {
   --ease: cubic-bezier(0.22, 0.76, 0.24, 1);
-  --paper: #C5BBB2;
-  --ink: #1d1d1b;
-  --red: #af3418;
+  --paper: #CDC6BE;
+  --ink: #1D1D1B;
+  --red: #C03F13;
+  --paper-light: #E2DEDB;
+  --paper-dark: #D3CBC2;
+  --ink-muted: #69645F;
   --pad: 2.55vw;
   --rule: 1px solid var(--ink);
   color: var(--ink);
@@ -61,7 +64,7 @@ img {
 .sheet,
 header,
 .reader {
-  background-image: linear-gradient(#e1d6bfb8, #e1d6bfb8), url(/grain.svg);
+  background-image: linear-gradient(#CDC6BEB8, #CDC6BEB8), url(/grain.svg);
   background-color: var(--paper);
 }
 header,
@@ -1087,7 +1090,7 @@ a.contact-method:hover { color: var(--red); }
 @media (max-width: 800px) {
   .mobile-nav {
     width: min(250px, calc(100vw - 44px));
-    background-color: rgba(33, 31, 27, 0.75);
+    background-color: rgba(29, 29, 27, 0.75);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
