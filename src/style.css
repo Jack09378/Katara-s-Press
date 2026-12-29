@@ -1082,3 +1082,25 @@ a.contact-method:hover { color: var(--red); }
 :root[data-motion="reduced"] .mobile-nav a:active { transform:none; }
 :root[data-motion="reduced"] :is(.motion-switch b::after,.desktop-nav a::after) { transition: none !important; }
 :root[data-motion="reduced"] .project-card button:is(:hover,:focus-visible) :is(.cover,.cover img) { transform:none; }
+
+/* Mobile floating navigation: compact, translucent and touch-friendly. */
+@media (max-width: 800px) {
+  .mobile-nav {
+    width: min(250px, calc(100vw - 44px));
+    background-color: rgba(33, 31, 27, 0.75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .mobile-nav, .mobile-nav :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .mobile-nav :is(a, button):is(:focus, :active):not(:focus-visible) {
+    outline: none;
+  }
+  .mobile-nav :is(a, button):focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+}
