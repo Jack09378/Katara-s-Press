@@ -1,7 +1,7 @@
 :root {
   --ease: cubic-bezier(0.22, 0.76, 0.24, 1);
-  --paper: #e1d6bf;
-  --ink: #211f1b;
+  --paper: #cdc6be;
+  --ink: #1d1d1b;
   --red: #af3418;
   --pad: 2.55vw;
   --rule: 1px solid var(--ink);
