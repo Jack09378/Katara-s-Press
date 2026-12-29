@@ -69,7 +69,7 @@ footer,
 .row,
 .label,
 .arrows,
-#contact {
+.ticker-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -271,6 +271,12 @@ footer,
 .bio img {
   mix-blend-mode: multiply;
 }
+/* Preserve the portrait’s intrinsic square ratio at every column width. */
+.bio img {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
 .lead h2 span {
   display: block;
   border-bottom: var(--rule);
@@ -386,7 +392,7 @@ h3 {
   font: 2vw Anton;
   text-transform: uppercase;
 }
-#contact {
+.ticker-row {
   margin-top: 3vw;
   padding: 1.2vw 0;
   border-block: var(--rule);
@@ -414,7 +420,7 @@ h3 {
 .ticker:is(:hover, :focus-within) div {
   animation-play-state: paused;
 }
-#contact button {
+.ticker-toggle {
   flex: none;
   width: 52px;
   font: 26px Arial;
@@ -877,7 +883,7 @@ footer a,
   .ticker {
     overflow: auto;
   }
-  #contact button {
+  .ticker-toggle {
     display: none;
   }
   .ticker a[aria-hidden="true"] {
@@ -921,3 +927,158 @@ footer a,
 :root[data-motion="reduced"] .story {
   cursor: pointer;
 }
+
+/* V7: the masthead is now a two-column navigation, not a drawer. */
+header { gap: 24px; }
+header .logo {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  font-size: clamp(29px, 3.05vw, 56px);
+}
+.header-right { display: flex; align-items: center; margin-left: auto; gap: clamp(16px, 2.3vw, 42px); }
+.desktop-nav {
+  display: flex;
+  height: auto;
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 42px);
+  font: 400 clamp(17px, 1.45vw, 24px)/1.2 Newsreader, Georgia, serif;
+  text-transform: none;
+}
+.desktop-nav a { position: relative; white-space: nowrap; padding: 12px 0; }
+.desktop-nav a::after {
+  content: ""; position: absolute; bottom: 6px; left: 0; right: 0;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 350ms var(--ease);
+}
+.desktop-nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--red); }
+.desktop-nav a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); transform-origin: left; }
+.motion-switch {
+  position: relative; inset: auto; transform: none; z-index: auto;
+  padding: 0; background: none; flex: none; font-size: 12px;
+}
+.motion-switch b { transition: background-color 300ms ease; }
+.motion-switch b::after { transition: transform 300ms var(--ease); }
+.talk-link {
+  display: inline-flex; align-items:center; gap: 10px; padding: 10px 17px 8px;
+  border: var(--rule); border-radius: 100px; white-space: nowrap;
+  font: 400 clamp(17px, 1.45vw, 24px)/1 Newsreader, Georgia, serif;
+  transition: color 350ms var(--ease), background-color 350ms var(--ease), border-color 350ms var(--ease);
+}
+.talk-link:is(:hover,:focus-visible,[aria-current]) { background: var(--ink); color: var(--paper); }
+.mobile-nav { display: none; }
+.feature-archive { font: 400 12px/1.2 "Courier New", monospace !important; letter-spacing: .035em !important; text-decoration: underline; text-underline-offset: 4px; }
+.story { cursor: pointer; }
+.story:active { cursor: pointer; }
+.story .frame img { object-position: 50% 24%; }
+.feature-archive:hover { color: var(--red); }
+#intro { display: flow-root; }
+.shelf { gap: 2.2vw; align-items: stretch; }
+.project-card { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.project-card + .project-card { border-left: var(--rule); padding-left: 2.2vw; }
+.project-card button { flex: none; width: 100%; }
+.project-card .cover { background: var(--ink); }
+.project-card .cover img { height: auto; aspect-ratio: 1000 / 695; object-fit: cover; }
+.project-card span { margin: 14px 0 9px; }
+.project-card strong { font-size: clamp(26px, 3.3vw, 58px); }
+.project-card p { font-size: clamp(19px, 1.55vw, 26px); line-height: 1.25; margin: 14px 0 22px; }
+.live-link { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 0 5px; border-bottom: var(--rule); font: 400 17px/1.1 "Courier New", monospace; text-transform: uppercase; transition: color 300ms ease, border-color 300ms ease; }
+.live-link:hover { color: var(--red); border-color: var(--red); }
+.reader img { height: auto; aspect-ratio: 1000 / 695; object-fit: contain; border: var(--rule); }
+.project-stack { display: block; margin-top: 18px; }
+.reader .next { display: block; margin: 24px 0 0; }
+.reader .live-link { margin-top: 18px; }
+@media (hover:hover) and (pointer:fine) {
+  .project-card button:is(:hover,:focus-visible) .cover { transform: translateY(-5px); }
+  .project-card button:is(:hover,:focus-visible) .cover img { transform: scale(1.045); }
+}
+
+/* Contact: matching newsprint rules and existing editorial type. */
+.contact-section { border-top: var(--rule); margin-top: clamp(38px, 4vw, 70px); padding: 2.5vw 0 3.5vw; }
+.contact-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 2.5vw; padding-bottom: 2vw; border-bottom: var(--rule); }
+.contact-heading h2 { font: 400 clamp(56px, 10vw, 152px)/.98 Anton; text-transform: uppercase; letter-spacing: -.055em; }
+.contact-heading p { margin: 0 0 0.15em; max-width: 28ch; font-style: italic; }
+.contact-grid { display: grid; grid-template-columns: 35% 1fr; }
+.contact-methods { padding: 2vw 2.5vw 0 0; border-right: var(--rule); }
+.contact-grid h3 { font: 400 clamp(24px, 3vw, 46px)/1.1 Anton; margin: 0 0 20px; }
+.contact-method { display: flex; gap: 14px; align-items: center; border-bottom: var(--rule); padding: 20px 0; font-size: clamp(23px, 2.5vw, 38px); }
+.contact-method svg { flex: none; width: 30px; height: 30px; }
+.contact-method > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap:anywhere; }
+.contact-method > span:last-child:not(:nth-child(2)) { font-family: Arial,sans-serif; }
+.contact-method small { display: block; font-size: 12px; text-transform: none; margin: 6px 0 0; letter-spacing: 0; }
+a.contact-method { transition: color 280ms ease; }
+a.contact-method:hover { color: var(--red); }
+.contact-note { font-size: 20px; font-style: italic; margin-top: 24px; }
+.enquiry { padding: 2vw 0 0 2.5vw; display:grid; gap: 18px; }
+.enquiry h3 { margin: 0 0 4px; }
+.field-pair { display:grid; grid-template-columns:1fr 1fr; gap: 18px; }
+.enquiry label { display:grid; gap: 7px; font: 400 15px/1.2 "Courier New",monospace; text-transform: uppercase; min-width: 0; }
+.enquiry input, .enquiry select, .enquiry textarea {
+  width: 100%; min-width:0; border: var(--rule); background: #f2e8d34d; color: var(--ink);
+  font: 400 18px/1.3 Newsreader,Georgia,serif; border-radius: 0; padding: 13px; outline-offset: 3px;
+}
+.enquiry textarea { resize: vertical; }
+.enquiry input::placeholder, .enquiry textarea::placeholder { color: #655e51; opacity: 1; }
+.enquiry :is(input,textarea,select):focus-visible { outline: 2px solid var(--red); }
+.enquiry select { appearance: none; background-image: linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%); background-position: calc(100% - 19px) 52%,calc(100% - 14px) 52%; background-size:5px 5px; background-repeat:no-repeat; padding-right:32px; }
+.submit-enquiry { display:flex; align-items:center; justify-content:space-between; background:var(--ink); color:var(--paper); padding:15px 20px; min-height: 54px; font: 400 22px/1 Anton; text-transform:uppercase; transition: background-color 300ms ease; }
+.submit-enquiry:hover { background:var(--red); }
+.submit-enquiry:disabled { opacity:.7; cursor: wait; }
+.form-status { font-size: 17px; margin:0; letter-spacing:0; }
+.draft { display:grid; gap:8px; }
+.draft button { border-bottom:var(--rule); justify-self:start; padding:7px 0; font-size:18px; }
+.footer-links { display:flex; gap: 18px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset:4px; }
+/* Paper texture remains on the sheet itself; avoid a full-viewport blending layer. */
+.sheet:after, .reader:after { display: none; }
+@media (max-width: 800px) {
+  header { gap: 8px; height: 65px; }
+  header .logo { font-size: clamp(24px, 7vw, 39px); }
+  .header-right { gap: 0; }
+  .desktop-nav, .talk-link { display: none; }
+  .motion-switch { inset: auto; flex-direction: row; gap: 5px; font-size: 11px; }
+  .motion-switch b { width: 35px; }
+  .mobile-nav {
+    display:flex; position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%); z-index:20; align-items:center; justify-content:space-around; height:60px;
+    width:min(280px, calc(100vw - 44px)); padding:5px 11px; background:var(--ink); color:var(--paper);
+    border:1px solid #090807; border-radius:60px; box-shadow:0 9px 28px #211f1b40;
+    transition:opacity 300ms ease, visibility 300ms;
+  }
+  .mobile-nav[data-landed="false"] { opacity:0; visibility:hidden; }
+  .mobile-nav a { display:grid; place-items:center; border-radius:50%; width:46px; height:46px; transition:background-color 300ms var(--ease),color 300ms var(--ease),transform 300ms var(--ease); }
+  .mobile-nav a[aria-current] { background:var(--red); color:#fff2db; }
+  .mobile-nav a:active { transform:scale(.92); }
+  .mobile-nav svg { width:25px; height:25px; }
+  :root[data-motion="full"] { scroll-behavior:smooth; }
+  .sheet { padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
+  .shelf { grid-template-columns: 1fr; gap: 24px; }
+  .project-card + .project-card { border-left:0; padding-left:0; border-top:var(--rule); padding-top:24px; }
+  .project-card strong { font-size:clamp(26px,8vw,42px); }
+  .project-card p { font-size:20px; }
+  .project-card .cover img { height:auto; }
+  .contact-section { padding:24px 0 26px; }
+  .contact-heading { grid-template-columns:1fr; gap:12px; padding-bottom:20px; }
+  .contact-heading h2 { font-size:clamp(58px,16.5vw,104px); }
+  .contact-heading p { max-width:none; font-size:22px; }
+  .contact-grid { grid-template-columns:1fr; }
+  .contact-methods { border-right:0; padding:25px 0; }
+  .enquiry { padding:25px 0 0; border-top:var(--rule); gap:16px; }
+  .field-pair { grid-template-columns:1fr; gap:16px; }
+  .footer-links { gap:8px; }
+  footer { gap:10px; flex-wrap:wrap; font-size:11px; }
+  .reader article { padding-bottom:24px; }
+}
+@media (min-width: 801px) and (max-width: 1040px) {
+  .header-right,.desktop-nav { gap: 17px; }
+  header .logo { font-size: 29px; }
+  .talk-link { padding-inline: 11px; }
+}
+@media (max-width: 360px) {
+  header .logo { font-size: 24px; }
+  .motion-switch { font-size:10px; }
+}
+:root[data-motion="reduced"] .mobile-nav a:active { transform:none; }
+:root[data-motion="reduced"] :is(.motion-switch b::after,.desktop-nav a::after) { transition: none !important; }
+:root[data-motion="reduced"] .project-card button:is(:hover,:focus-visible) :is(.cover,.cover img) { transform:none; }

@@ -55,9 +55,10 @@ export function useMotion() {
         ".lead h2 span",
         ".columns article",
         ".process > *",
-        ".shelf button",
+        ".shelf .project-card",
       ]) {
         const items = gsap.utils.toArray<HTMLElement>(selector);
+        if (!items.length) continue;
         gsap.from(items, {
           y: 46,
           opacity: 0,
@@ -83,7 +84,7 @@ export function useMotion() {
     if (reduced || !initialLoad) return;
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({
-        onComplete: () => ScrollTrigger.refresh(),
+        onComplete: () => { ScrollTrigger.refresh(); setLanded(true); },
       });
       intro
         .fromTo(
@@ -101,7 +102,6 @@ export function useMotion() {
             duration: 1.75,
             ease: "power3.inOut",
             clearProps: "transform,transformOrigin",
-            onComplete: () => setLanded(true),
           },
         )
         .from(

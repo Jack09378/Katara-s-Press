@@ -1,15 +1,11 @@
-# The Katara Press
-Use Node 22.12+ or Node 24. Extract the zip, open the folder containing package.json in VS Code and run in PowerShell
+# The Katara Press — V7
+This edition preserves the V5 paper design, exact fonts, engraved personal images, GSAP opening and scroll motion and Lenis desktop scrolling. Published via GitHub Pages on main.
 
-    npm.cmd ci
-    npm.cmd run dev
+## Run locally
+Use Node 22.12+ or Node 24. Run `npm ci`, then `npm run dev`. Run `npm run build` for the production bundle.
 
-Open the local URL printed by Vite. Save edits for live reload. Run npm.cmd run build for a type-checked production build, then npm.cmd run preview to test dist.
+## Configure contact before publishing
+Set `VITE_CONTACT_EMAIL` to Arun’s confirmed public business email and `VITE_WHATSAPP_NUMBER` to his confirmed international number (digits only). Optional `VITE_ENQUIRY_ENDPOINT` is a configured form service endpoint that accepts POSTed multipart form data. Without an endpoint, the form prepares a mailto draft; without a confirmed email it generates a copyable preview draft only. No false delivery claim is made. These frontend environment values are public, not secrets.
 
-## Personalise
-- src/content.ts holds the four sample concepts, services and GitHub URL. Keep the four entries in pairs for the featured slider.
-- src/main.tsx holds the page, intro copy, menus and project reader. Replace concept labels when adding real projects.
-- public/art0.webp through art5.webp contain generated illustrations. art2 and art3 contain Arun’s illustrated portrait and panoramic eye detail.
-- Set VITE_CONTACT_EMAIL in a local .env file to a public email address and restart Vite or rebuild to switch the ticker from GitHub to email. This value is public.
-- src/style.css controls colours and responsive layout. src/motion.ts controls opening spin, Lenis and ScrollTrigger. Motion defaults to On. The header switch saves the choice in local storage for this site. The opening spin plays on every load while enabled. Switching motion back on keeps the current reading position.
-- Vite uses relative asset URLs. Serve dist via an HTTP server, including on a GitHub Pages project path.
+## Selected work
+The two cards are verified live portfolio projects and use actual screenshots captured from their deployed pages. Add more confirmed project links in src/content.ts. The old Prop-Website URL returns 404 so is not linked as live. 
