@@ -984,7 +984,7 @@ header .logo {
 .project-card .cover { background: var(--ink); }
 .project-card .cover img { height: auto; aspect-ratio: 1000 / 695; object-fit: cover; }
 .project-card span { margin: 14px 0 9px; }
-.project-card strong { font-size: clamp(26px, 3.3vw, 58px); }
+.project-card strong { font-size: clamp(26px, 3.3vw, 58px); white-space: normal; overflow-wrap: anywhere; }
 .project-card p { font-size: clamp(19px, 1.55vw, 26px); line-height: 1.25; margin: 14px 0 22px; }
 .live-link { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 0 5px; border-bottom: var(--rule); font: 400 17px/1.1 "Courier New", monospace; text-transform: uppercase; transition: color 300ms ease, border-color 300ms ease; }
 .live-link:hover { color: var(--red); border-color: var(--red); }

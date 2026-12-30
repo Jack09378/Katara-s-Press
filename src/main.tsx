@@ -31,17 +31,17 @@ function Feature({ open }: { open: (p: Project) => void }) {
   return (
     <section className="features" aria-label="Featured projects">
       <div className="pair">
-        {projects.map((p) => (
+        {projects.slice(0, 2).map((p) => (
           <button className="story" key={p.name} onClick={() => open(p)}>
             <span className="frame"><img draggable="false" src={asset(p.image)} alt={p.name + " website screenshot"}/></span>
-            <span className="label">{p.name} <small>Live</small><span aria-hidden="true">↗</span></span>
+            <span className="label">{p.name} <small>{p.status}</small><span aria-hidden="true">↗</span></span>
           </button>
         ))}
       </div>
       <div className="index">
         <span className="spark">✳</span>
         <a href="#work">Selected Work</a>
-        <i>Real websites.<br/>Open for a closer look.</i>
+        <i>Websites & demos.<br/>Open for a closer look.</i>
         <a className="feature-archive" href="#work">View archive ↓</a>
       </div>
     </section>
@@ -132,15 +132,15 @@ function App() {
             <p className="drop">First we decide what a visitor should do, whether that’s booking a table, buying a product or asking for a quote. I sketch that journey, design the pages, then build and test them with you before launch.</p>
           </section>
           <section id="work">
-            <div className="row"><h2>Project archive</h2><small>02 live websites</small></div>
+            <div className="row"><h2>Project archive</h2><small>{String(projects.length).padStart(2, "0")} projects</small></div>
             <div className="shelf">
               {projects.map((p) => <article className="project-card" key={p.name}>
                 <button onClick={() => open(p)} aria-label={"Read about "+p.name}>
                   <div className="cover"><img src={asset(p.image)} alt={p.name + " website screenshot"} loading="lazy" decoding="async" width="1000" height="695"/></div>
-                  <span>{p.type} · Live</span><strong>{p.name} <i aria-hidden="true">↗</i></strong>
+                  <span>{p.type} · {p.status}</span><strong>{p.name} <i aria-hidden="true">↗</i></strong>
                 </button>
                 <p>{p.brief}</p>
-                <a className="live-link" href={p.url} target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
+                <a className="live-link" href={p.url} target="_blank" rel="noopener noreferrer">{p.status === "Demo" ? "Explore live demo ↗" : "Visit live website ↗"}</a>
               </article>)}
             </div>
           </section>
@@ -159,11 +159,11 @@ function App() {
         <article>
           <button className="close" aria-label="Close project" onClick={()=>reader.current?.close()}>×</button>
           <div className="edition" key={current.name}>
-            <small>{current.type} / Live website</small><h2>{current.name}</h2>
+            <small>{current.type} / {current.status === "Demo" ? "Unofficial concept demo" : "Live website"}</small><h2>{current.name}</h2>
             <img src={asset(current.image)} alt={current.name+" website screenshot"}/>
             <p className="drop">{current.brief}</p><p>{current.detail}</p>
             <small className="project-stack">{current.stack}</small>
-            <a className="live-link" href={current.url} target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
+            <a className="live-link" href={current.url} target="_blank" rel="noopener noreferrer">{current.status === "Demo" ? "Explore live demo ↗" : "Visit live website ↗"}</a>
           </div>
           <button className="next" onClick={()=>open(projects[(projects.indexOf(current)+1)%projects.length])}>Next project ⟶</button>
         </article>
